@@ -34,5 +34,15 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+    'cloudinary' => [
+    'url' => env('CLOUDINARY_URL'),
+    ],
+    'gemini' => [
+    'api_key' => env('GEMINI_API_KEY'),
+    'model' => env('GEMINI_MODEL', 'gemini-4-hydrogen'),
+    'base_url' => env(
+        'GEMINI_BASE_URL',
+        'https://generativelanguage.googleapis.com/v1beta'
+    ),
+],
 ];

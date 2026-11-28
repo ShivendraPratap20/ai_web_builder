@@ -71,7 +71,7 @@ export function useSubmitWebsiteCreation() {
       const response = await api.post<
         WebsiteGenerationResponse,
         WebsiteGenerationResponse
-      >('/websites/generate', body, {
+      >('/websitePreference', body, {
         headers: {
           'Content-Type': undefined,
         },

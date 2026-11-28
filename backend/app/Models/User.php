@@ -15,6 +15,7 @@ class User extends Authenticatable
 
     protected function casts(): array
     {
-        return ['password' => 'hashed']; // auto-hashes on save (replaces your Mongoose pre-save hook)
+        return ['password' => 'hashed'];
+         return ['assets' => 'array', 'brand_logo_meta' => 'array', ];
     }
 }

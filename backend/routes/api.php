@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\WebsitePreferenceController;
+use App\Http\Controllers\PreferenceExtractionController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,3 +26,5 @@ Route::post('/receive-data', function (Request $request) {
 
 Route::post('/signup', [AuthController::class, 'registerUser']);
 Route::post('/login', [AuthController::class, 'userLogin']);
+Route::post('/websitePreference', [WebsitePreferenceController::class, 'store']);
+Route::post('/preferenceExtraction/{projectID}', [PreferenceExtractionController::class, 'extract'] );

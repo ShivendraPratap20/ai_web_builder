@@ -11,7 +11,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(Cloudinary::class, function () {
+            return new Cloudinary(config('services.cloudinary.url'));
+    }   );
     }
 
     /**
