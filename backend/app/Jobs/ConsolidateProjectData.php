@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\ConsolidatedData;
 use App\Models\Project;
 use App\Models\ProjectExtractedData;
 use App\Services\AI\GeminiService;
@@ -30,7 +31,6 @@ class ConsolidateProjectData implements ShouldQueue
             'required' => array_keys($properties),
         ];
 
-        // Reuse the extraction schema, minus the per-file asset analysis
         $finalData = ExtractProjectInformation::responseSchema();
         unset($finalData['properties']['assetsInformation']);
         $finalData['required'] = array_values(
@@ -43,11 +43,11 @@ class ConsolidateProjectData implements ShouldQueue
             'conflicts' => [
                 'type' => 'ARRAY',
                 'items' => $object([
-                    'field' => $string,          // e.g. businessInformation.contactInformation.phone
+                    'field' => $string,          
                     'userProvidedValue' => $string,
                     'extractedValue' => $string,
-                    'source' => $string,         // file ID / file name the extracted value came from
-                    'question' => $string,       // what to ask the user
+                    'source' => $string,         
+                    'question' => $string,       
                 ]),
             ],
         ]);
@@ -114,23 +114,21 @@ PROMPT;
             $this->getResponseSchema()
         );
 
-        $final = json_decode(
-            $result['text'],
-            true,
-            512,
-            JSON_THROW_ON_ERROR
+        $final = $geminiService->decodeJson($result['text']);
+
+        ConsolidatedData::updateOrCreate(
+            ['project_uuid' => $project->uuid],
+            [
+                'final_data' => $final['finalData'] ?? [],
+                'conflicts' => $final['conflicts'] ?? [],
+                'token_usage' => $result['usage'] ?? null,
+            ]
         );
 
-        // For now: just print the final response
-        echo "\n========== FINAL AI RESPONSE ==========\n";
-        echo json_encode(
-            $final,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-        );
-        echo "\n=======================================\n";
-
-        echo "\nToken Usage:\n";
-        print_r($result['usage'] ?? []);
+        logger()->info('Project consolidation saved', [
+            'project_id' => $project->uuid,
+            'conflicts' => count($final['conflicts'] ?? []),
+        ]);
     }
 
     public function failed(Throwable $exception): void

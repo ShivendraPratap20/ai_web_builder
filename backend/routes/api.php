@@ -6,15 +6,15 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\ProjectController;
+
 
 Route::post('/receive-data', function (Request $request) {
 
     $data = $request->all();
 
-    // Print received data in Laravel log
     Log::info('Received JSON Data:', $data);
 
-    // Print data in terminal
     dump($data);
 
     return response()->json([
@@ -28,3 +28,7 @@ Route::post('/signup', [AuthController::class, 'registerUser']);
 Route::post('/login', [AuthController::class, 'userLogin']);
 Route::post('/websitePreference', [WebsitePreferenceController::class, 'store']);
 Route::post('/preferenceExtraction/{projectID}', [PreferenceExtractionController::class, 'extract'] );
+Route::get('/myProject', [ProjectController::class, 'getMyProjects']);
+Route::get('/projectConflict/{uuid}', [ProjectController::class, 'getProjectConflict']);
+Route::post('/resolveConflict/{uuid}',[ProjectController::class, 'resolveConflicts']);
+Route::get('/project/{id}/blueprint',[ProjectController::class, 'getBluePrint']);

@@ -2,6 +2,8 @@ import { createBrowserRouter, } from 'react-router';
 import MainLayout from './MainLayout';
 import Home from '../pages/Home';
 import AddProject from '../pages/AddProject';
+import Dashboard from '../pages/Dashboard';
+import Project from '../pages/ProjectConflictPage';
 
 const router = createBrowserRouter([
   {
@@ -9,15 +11,19 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Home/>,
+        element: <Home />,
       },
       {
         path: "/dashboard",
-        element: <div><h1>This is dashboard</h1></div>
+        element: <Dashboard />
       },
       {
         path: "/addProject",
-        element: <AddProject/>
+        element: <AddProject />
+      },
+      {
+        path: "/project/:id",
+        element: <Project />
       }
     ]
   },
