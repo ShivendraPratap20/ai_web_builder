@@ -13,11 +13,9 @@ class SignupRequest extends FormRequest
         return true;
     }
 
-    // Equivalent of Yup's .transform(email => email.toLowerCase())
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'userID' => strtolower((string) $this->input('userID')),
             'email'  => strtolower((string) $this->input('email')),
         ]);
     }
@@ -26,7 +24,6 @@ class SignupRequest extends FormRequest
     {
         return [
             'userName'        => ['required', 'string', 'min:5', 'max:30'],
-            'userID'          => ['required', 'email', 'max:254'],
             'email'           => ['required', 'email', 'max:254'],
             'phoneNumber'     => ['required', 'regex:/^[0-9]{10}$/'],
             'password'        => [
@@ -51,7 +48,6 @@ class SignupRequest extends FormRequest
         ];
     }
 
-    // Match your Express error shape (400 + flattened errors) instead of Laravel's default 422
     protected function failedValidation(Validator $validator): void
     {
         throw new HttpResponseException(response()->json([

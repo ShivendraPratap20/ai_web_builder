@@ -7,9 +7,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class User extends Authenticatable
 {
     protected $fillable = [
-        'user_name', 'user_id', 'email', 'password', 'phone_number',
-        'profile_picture', 'account_type', 'authorization_type',
-    ];
+    'userName',
+    'email',
+    'phoneNumber',
+    'password',
+    'authID',
+];
 
     protected $hidden = ['password'];
 

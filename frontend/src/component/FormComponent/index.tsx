@@ -13,6 +13,7 @@ import WebsiteStylePreferences from './FormSteps/WebsiteStylePreferences';
 import FinalReview from './FormSteps/FinalPreview';
 import { resetWebsiteCreation } from '../../redux/slice/websiteCreationSlice';
 import { useSubmitWebsiteCreation, getReadableErrorMessage } from '../../hooks/useSubmitWebsiteCreation';
+import { useNavigate } from 'react-router';
 
 const STEPS = [
   { id: 1, title: 'Business Details', shortTitle: 'Business' },
@@ -28,8 +29,7 @@ type FileRegistry = Record<string, File>;
 
 export default function Form() {
   const [currentStep, setCurrentStep] = useState(1);
-  const [draftSavedToast, setDraftSavedToast] = useState(false);
-
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const data = useAppSelector((state) => state.websiteCreation);
   const { mutate: submitWebsite, isPending: isSubmitting, error: submitRawError, reset: resetMutationError } = useSubmitWebsiteCreation();
@@ -70,6 +70,7 @@ export default function Form() {
         onSuccess: () => {
           dispatch(resetWebsiteCreation());
           setFileRegistry({});
+          navigate('/dashboard');
         },
       }
     );
@@ -153,23 +154,6 @@ export default function Form() {
             </div>
           </div>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-3">
-            {draftSavedToast && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#4F46E5] bg-[#4F46E5]/10 px-2.5 py-1.5 rounded-md transition-opacity">
-                <Check className="w-3.5 h-3.5" />
-                Draft saved
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => { }}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20"
-            >
-              <Save className="w-4 h-4 text-[#475569]" />
-              <span>Save Draft</span>
-            </button>
-          </div>
         </div>
       </header>
 

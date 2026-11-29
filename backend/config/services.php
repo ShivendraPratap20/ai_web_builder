@@ -44,5 +44,10 @@ return [
         'GEMINI_BASE_URL',
         'https://generativelanguage.googleapis.com/v1beta'
     ),
-],
+    
+    ],
+    'jwt' => [
+        'secret' => env('JWT_SECRET'),
+        'ttl'    => (int) env('JWT_TTL_MINUTES', 1440),
+    ],
 ];

@@ -7,13 +7,16 @@ use Illuminate\Support\Facades\DB;
 use Exception;
 use Illuminate\Support\Facades\Validator;
 use App\Jobs\GenerateWebsiteBlueprint;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 
 
 class ProjectController extends Controller
 {
-    public function getMyProjects()
+    public function getMyProjects(Request $request): JsonResponse
     {
         try {
+            $user = $request->user(); 
 
             $projects = DB::table('project')
                 ->select(
@@ -24,20 +27,23 @@ class ProjectController extends Controller
                     'website_type',
                     'project_status'
                 )
+                ->where('userName', $user->userName)
+                ->where('userEmail', $user->email)
                 ->latest()
                 ->get();
 
             return response()->json([
                 'status' => true,
-                'data' => $projects
+                'data'   => $projects,
             ], 200);
 
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
+            Log::error('getMyProjects failed: ' . $e->getMessage());
 
             return response()->json([
-                'status' => false,
-                'data' => [],
-                'message' => 'Unable to retrieve projects.'
+                'status'  => false,
+                'data'    => [],
+                'message' => 'Unable to retrieve projects.',
             ], 500);
         }
     }
@@ -153,15 +159,22 @@ class ProjectController extends Controller
                 ], 404);
             }
 
-            DB::table('consolidated_data')
-                ->where('project_uuid', $uuid)
-                ->update([
-                    'conflict_resolved' => json_encode($resolvedConflicts),
-                    'updated_at' => now()
-                ]);
+            DB::transaction(function () use ($uuid, $resolvedConflicts) {
+                DB::table('consolidated_data')
+                    ->where('project_uuid', $uuid)
+                    ->update([
+                        'conflict_resolved' => json_encode($resolvedConflicts),
+                        'updated_at' => now()
+                    ]);
 
-            GenerateWebsiteBlueprint::dispatch($uuid)->afterCommit();
-
+                DB::table('project')
+                    ->where('uuid', $uuid)
+                    ->update([
+                        'project_status' => 'GENERATING'
+                    ]);
+    
+                GenerateWebsiteBlueprint::dispatch($uuid)->afterCommit();
+            });
 
             return response()->json([
                 'status' => true,

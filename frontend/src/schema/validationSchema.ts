@@ -2,9 +2,9 @@ import * as Yup from "yup";
 import { isImageFile } from "../utils";
 
 const SignInValidation = Yup.object({
-  userID: Yup.string()
+  email: Yup.string()
     .trim()
-    .required("Enter valid userID"),
+    .required("Enter valid eamil"),
 
   password: Yup.string()
     .min(8, "Password must be at least 8 characters")
@@ -18,7 +18,7 @@ const SignUpValidationSchema = Yup.object({
     .max(30, "User name must be at most 30 characters long")
     .required("Name is required"),
 
-  userID: Yup
+  email: Yup
     .string()
     .trim()
     .required("Enter valid userID/email")
@@ -50,13 +50,13 @@ const BusinessDetailsSchemaValidation = Yup.object().shape({
     .trim()
     .required('Business Name is required')
     .min(5, 'Business Name must be at least 5 characters')
-    .max(10, 'Business Name cannot exceed 10 characters'),
+    .max(20, 'Business Name cannot exceed 30 characters'),
 
   ownerName: Yup.string()
     .trim()
     .required('Owner Name is required')
     .min(5, 'Owner Name must be at least 5 characters')
-    .max(10, 'Owner Name cannot exceed 10 characters'),
+    .max(10, 'Owner Name cannot exceed 20 characters'),
 
   targetAudience: Yup.string()
     .trim()

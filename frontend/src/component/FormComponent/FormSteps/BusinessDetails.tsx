@@ -1,5 +1,4 @@
-
-import { useFormik } from 'formik';
+import { useFormik, getIn } from 'formik';
 import {
     User,
     Users,
@@ -59,7 +58,12 @@ const BusinessDetails = (props: PropsType) => {
         },
     });
     const { values, errors, handleChange, handleBlur, handleSubmit, touched } = formik;
-    console.log(errors)
+
+    const fieldError = (name: string): string | undefined => {
+        const error = getIn(errors, name);
+        return getIn(touched, name) && typeof error === 'string' ? error : undefined;
+    };
+
     return (
         <form
             onSubmit={handleSubmit}
@@ -117,16 +121,16 @@ const BusinessDetails = (props: PropsType) => {
                                     onChange={handleChange}
                                     onBlur={handleBlur}
                                     placeholder="e.g., Acme Digital Studio"
-                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${errors.businessName
+                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${fieldError('businessName')
                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
                                         : 'border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-[#4F46E5]/15'
                                         }`}
                                 />
                             </div>
-                            {touched.businessName && errors.businessName && (
+                            {fieldError('businessName') && (
                                 <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                    <span>{errors.businessName}</span>
+                                    <span>{fieldError('businessName')}</span>
                                 </p>
                             )}
                         </div>
@@ -151,16 +155,16 @@ const BusinessDetails = (props: PropsType) => {
                                     onChange={handleChange}
                                     onBlur={handleBlur}
                                     placeholder="e.g., Jordan Taylor"
-                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${errors.ownerName
+                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${fieldError('ownerName')
                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
                                         : 'border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-[#4F46E5]/15'
                                         }`}
                                 />
                             </div>
-                            {touched.ownerName && errors.ownerName && (
+                            {fieldError('ownerName') && (
                                 <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                    <span>{errors.ownerName}</span>
+                                    <span>{fieldError('ownerName')}</span>
                                 </p>
                             )}
                         </div>
@@ -182,6 +186,7 @@ const BusinessDetails = (props: PropsType) => {
                                     type="text"
                                     value={values.targetAudience}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="e.g., Small business owners, B2B SaaS founders, local homeowners aged 25–45"
                                     className="block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
@@ -189,6 +194,12 @@ const BusinessDetails = (props: PropsType) => {
                             <p className="mt-1.5 text-xs text-[#94A3B8]">
                                 Describe your ideal customers or demographics so our AI can craft resonant messaging.
                             </p>
+                            {fieldError('targetAudience') && (
+                                <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                    <span>{fieldError('targetAudience')}</span>
+                                </p>
+                            )}
                         </div>
                     </div>
                 </section>
@@ -230,16 +241,16 @@ const BusinessDetails = (props: PropsType) => {
                                     onChange={handleChange}
                                     onBlur={handleBlur}
                                     placeholder="hello@business.com"
-                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${errors.email
+                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${fieldError('email')
                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
                                         : 'border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-[#4F46E5]/15'
                                         }`}
                                 />
                             </div>
-                            {errors.email && (
+                            {fieldError('email') && (
                                 <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                    <span>{errors.email}</span>
+                                    <span>{fieldError('email')}</span>
                                 </p>
                             )}
                         </div>
@@ -264,16 +275,16 @@ const BusinessDetails = (props: PropsType) => {
                                     onChange={handleChange}
                                     onBlur={handleBlur}
                                     placeholder="+1 (555) 234-5678"
-                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${errors.contactNumber
+                                    className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 ${fieldError('contactNumber')
                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
                                         : 'border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-[#4F46E5]/15'
                                         }`}
                                 />
                             </div>
-                            {touched.contactNumber && errors.contactNumber && (
+                            {fieldError('contactNumber') && (
                                 <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
                                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                    <span>{errors.contactNumber}</span>
+                                    <span>{fieldError('contactNumber')}</span>
                                 </p>
                             )}
                         </div>
@@ -298,6 +309,7 @@ const BusinessDetails = (props: PropsType) => {
                                     disabled={values.sameAsContact}
                                     value={values.whatsappNumber}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="+1 (555) 234-5678"
                                     className={`block w-full pl-10 pr-3.5 py-2.5 text-sm rounded-lg border transition-colors focus:outline-none focus:ring-2 ${values.sameAsContact
                                         ? 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] cursor-not-allowed'
@@ -348,12 +360,20 @@ const BusinessDetails = (props: PropsType) => {
                             </label>
                             <input
                                 id="address.street"
+                                name="address.street"
                                 type="text"
                                 value={values.address.street}
                                 onChange={handleChange}
+                                onBlur={handleBlur}
                                 placeholder="e.g., 742 Evergreen Terrace, Suite 200"
                                 className="block w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                             />
+                            {fieldError('address.street') && (
+                                <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                    <span>{fieldError('address.street')}</span>
+                                </p>
+                            )}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -366,12 +386,20 @@ const BusinessDetails = (props: PropsType) => {
                                 </label>
                                 <input
                                     id="address.city"
+                                    name="address.city"
                                     type="text"
                                     value={values.address.city}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="e.g., San Francisco"
                                     className="block w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
+                                {fieldError('address.city') && (
+                                    <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span>{fieldError('address.city')}</span>
+                                    </p>
+                                )}
                             </div>
 
                             <div>
@@ -383,12 +411,20 @@ const BusinessDetails = (props: PropsType) => {
                                 </label>
                                 <input
                                     id="address.state"
+                                    name="address.state"
                                     type="text"
                                     value={values.address.state}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="e.g., California"
                                     className="block w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
+                                {fieldError('address.state') && (
+                                    <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span>{fieldError('address.state')}</span>
+                                    </p>
+                                )}
                             </div>
 
                             <div>
@@ -400,12 +436,20 @@ const BusinessDetails = (props: PropsType) => {
                                 </label>
                                 <input
                                     id="address.country"
+                                    name="address.country"
                                     type="text"
                                     value={values.address.country}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="e.g., United States"
                                     className="block w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
+                                {fieldError('address.country') && (
+                                    <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span>{fieldError('address.country')}</span>
+                                    </p>
+                                )}
                             </div>
 
                             <div>
@@ -417,12 +461,20 @@ const BusinessDetails = (props: PropsType) => {
                                 </label>
                                 <input
                                     id="address.postalCode"
+                                    name="address.postalCode"
                                     type="text"
                                     value={values.address.postalCode}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="e.g., 94107"
                                     className="block w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
+                                {fieldError('address.postalCode') && (
+                                    <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                        <span>{fieldError('address.postalCode')}</span>
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -463,13 +515,21 @@ const BusinessDetails = (props: PropsType) => {
                                 </div>
                                 <input
                                     id="socialLinks.instagram"
+                                    name="socialLinks.instagram"
                                     type="url"
                                     value={values.socialLinks.instagram}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="https://instagram.com/yourbrand"
                                     className="block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
                             </div>
+                            {fieldError('socialLinks.instagram') && (
+                                <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                    <span>{fieldError('socialLinks.instagram')}</span>
+                                </p>
+                            )}
                         </div>
 
                         <div>
@@ -485,13 +545,21 @@ const BusinessDetails = (props: PropsType) => {
                                 </div>
                                 <input
                                     id="socialLinks.facebook"
+                                    name="socialLinks.facebook"
                                     type="url"
                                     value={values.socialLinks.facebook}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="https://facebook.com/yourbrand"
                                     className="block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
                             </div>
+                            {fieldError('socialLinks.facebook') && (
+                                <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                    <span>{fieldError('socialLinks.facebook')}</span>
+                                </p>
+                            )}
                         </div>
 
                         <div>
@@ -507,13 +575,21 @@ const BusinessDetails = (props: PropsType) => {
                                 </div>
                                 <input
                                     id="socialLinks.youtube"
+                                    name="socialLinks.youtube"
                                     type="url"
                                     value={values.socialLinks.youtube}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="https://youtube.com/@yourbrand"
                                     className="block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                                 />
                             </div>
+                            {fieldError('socialLinks.youtube') && (
+                                <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                    <span>{fieldError('socialLinks.youtube')}</span>
+                                </p>
+                            )}
                         </div>
                     </div>
                 </section>

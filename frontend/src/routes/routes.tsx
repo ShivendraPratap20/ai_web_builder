@@ -4,6 +4,8 @@ import Home from '../pages/Home';
 import AddProject from '../pages/AddProject';
 import Dashboard from '../pages/Dashboard';
 import Project from '../pages/ProjectConflictPage';
+import PreviewPage from '../pages/PreviewPage';
+import ProtectedRoute from './ProtectedRoutes';
 
 const router = createBrowserRouter([
   {
@@ -14,17 +16,26 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "/dashboard",
-        element: <Dashboard />
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "/dashboard",
+            element: <Dashboard />
+          },
+          {
+            path: "/addProject",
+            element: <AddProject />
+          },
+          {
+            path: "/project/:id",
+            element: <Project />
+          },
+        ],
       },
       {
-        path: "/addProject",
-        element: <AddProject />
+        path: "/preview/:projectId/*",
+        element: <PreviewPage />
       },
-      {
-        path: "/project/:id",
-        element: <Project />
-      }
     ]
   },
 ]);

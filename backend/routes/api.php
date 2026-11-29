@@ -26,9 +26,18 @@ Route::post('/receive-data', function (Request $request) {
 
 Route::post('/signup', [AuthController::class, 'registerUser']);
 Route::post('/login', [AuthController::class, 'userLogin']);
-Route::post('/websitePreference', [WebsitePreferenceController::class, 'store']);
-Route::post('/preferenceExtraction/{projectID}', [PreferenceExtractionController::class, 'extract'] );
-Route::get('/myProject', [ProjectController::class, 'getMyProjects']);
-Route::get('/projectConflict/{uuid}', [ProjectController::class, 'getProjectConflict']);
-Route::post('/resolveConflict/{uuid}',[ProjectController::class, 'resolveConflicts']);
-Route::get('/project/{id}/blueprint',[ProjectController::class, 'getBluePrint']);
+
+Route::middleware('jwt')->group(function () {
+    Route::get('/me', function (Request $request) {
+        return response()->json(['status' => true, 'data' => $request->user()]);
+    });
+
+    Route::post('/websitePreference', [WebsitePreferenceController::class, 'store']);
+    Route::post('/preferenceExtraction/{projectID}', [PreferenceExtractionController::class, 'extract'] );
+    Route::get('/myProject', [ProjectController::class, 'getMyProjects']);
+    Route::get('/projectConflict/{uuid}', [ProjectController::class, 'getProjectConflict']);
+    Route::post('/resolveConflict/{uuid}',[ProjectController::class, 'resolveConflicts']);
+    Route::get('/project/{id}/blueprint',[ProjectController::class, 'getBluePrint']);
+
+   
+});

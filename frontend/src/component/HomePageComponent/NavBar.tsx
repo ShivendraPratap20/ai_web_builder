@@ -1,9 +1,13 @@
-import  { useState } from 'react';
+import { useState } from 'react';
 import { useModalContext } from '../../context/ModalContext';
+import { useNavigate } from 'react-router';
+import { UserIcon } from 'lucide-react';
+import { type authDataTypes } from '../../types';
 
-export default function Navbar() {
+export default function Navbar({ isLoading, isAuthenticated, user }: authDataTypes) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { openModal }: { openModal: (param:string) => void} = useModalContext();
+  const { openModal }: { openModal: (param: string) => void } = useModalContext();
+  const navigate = useNavigate();
 
   const navLinks = [
     { name: 'Features', href: '#features' },
@@ -16,12 +20,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full bg-[#FFFFFF]/90 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          
-          {/* Leftmost: Brand Logo */}
+
+
           <div className="flex-shrink-0 flex items-center">
             <a href="/" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
-                {/* Simple Geometric AI Spark/Layout Icon */}
+
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -42,7 +46,6 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Center: Navigation Links (Desktop) */}
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <a
@@ -55,24 +58,28 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Right Side: Sign In & CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          {isLoading ? (
+            <div className="h-9 w-28 rounded-lg bg-slate-100 animate-pulse" />
+          ) : isAuthenticated && user ? (
+            <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+              onClick={() => navigate("/dashboard")}
+            >
+              <span className="w-8 h-8 rounded-full bg-[#4F46E5]/10 text-[#4F46E5] flex items-center justify-center">
+                <UserIcon className="w-4 h-4" />
+              </span>
+              <span className="text-sm font-medium text-[#0F172A] max-w-[140px] truncate">
+                {user.userName}
+              </span>
+            </div>
+          ) : (
             <button
               type="button"
-              className="text-sm font-medium text-[#475569] hover:text-[#0F172A] px-3 py-2 rounded-lg hover:bg-[#F8FAFC] transition-colors"
+              className="text-sm font-medium text-[#F8FAFC] bg-[#4F46E5] hover:text-[#0F172A] px-3 py-2 rounded-lg hover:bg-[#F8FAFC] transition-colors"
               onClick={() => openModal('login')}
             >
               Sign in
             </button>
-            <button
-              type="button"
-              className="text-sm font-medium text-white bg-[#4F46E5] hover:bg-indigo-700 px-4 py-2 rounded-lg shadow-sm transition-colors"
-            >
-              Start Building
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
+          )}
           <div className="flex items-center md:hidden">
             <button
               type="button"
@@ -94,7 +101,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-[#FFFFFF] border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
           {navLinks.map((link) => (
@@ -107,15 +113,24 @@ export default function Navbar() {
             </a>
           ))}
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-            <button
-              type="button"
-              className="w-full text-center text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:bg-slate-100 py-2.5 rounded-lg border border-slate-200 transition-colors"
-            >
-              Sign in
-            </button>
+            {isAuthenticated && user ? (
+              <div className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200">
+                <UserIcon className="w-4 h-4 text-[#4F46E5]" />
+                <span className="text-sm font-medium text-[#0F172A] truncate">{user.userName}</span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="w-full text-center text-sm font-medium text-[#0F172A] bg-[#F8FAFC] hover:bg-slate-100 py-2.5 rounded-lg border border-slate-200 transition-colors"
+                onClick={() => openModal('login')}
+              >
+                Sign in
+              </button>
+            )}
             <button
               type="button"
               className="w-full text-center text-sm font-medium text-white bg-[#4F46E5] hover:bg-indigo-700 py-2.5 rounded-lg shadow-sm transition-colors"
+              onClick={() => (navigate('/dashboard'))}
             >
               Start Building
             </button>

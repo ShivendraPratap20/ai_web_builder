@@ -16,14 +16,14 @@ class LoginRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'userID' => strtolower((string) $this->input('userID')),
+            'email' => strtolower((string) $this->input('email')),
         ]);
     }
 
     public function rules(): array
     {
         return [
-            'userID'   => ['required', 'email', 'max:254'],
+            'email'   => ['required', 'email', 'max:254'],
             'password' => ['required', 'string', 'max:128'],
         ];
     }

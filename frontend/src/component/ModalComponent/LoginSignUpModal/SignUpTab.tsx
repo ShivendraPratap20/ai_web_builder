@@ -28,7 +28,7 @@ const SignUpTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
     const formik = useFormik({
         initialValues: {
             userName: "",
-            userID: "",
+            email: "",
             phoneNumber: "",
             password: "",
             confirmPassword: "",
@@ -44,7 +44,6 @@ const SignUpTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
     return (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
 
-            {/* Heading */}
             <div className="mb-5 space-y-1">
                 <h2 className="text-2xl sm:text-3xl font-bold text-text_primary mt-5">
                     Create Account
@@ -54,7 +53,6 @@ const SignUpTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
                 </p>
             </div>
 
-            {/* Form Fields */}
             {[
                 {
                     name: "userName",
@@ -64,7 +62,7 @@ const SignUpTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
                     icon: <User size={20} />,
                 },
                 {
-                    name: "userID",
+                    name: "email",
                     label: "Email Address",
                     placeholder: "jonas_kahnwald@gmail.com",
                     type: "email",
@@ -129,7 +127,7 @@ const SignUpTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
                                 autoComplete={
                                     field.name === "userName"
                                         ? "name"
-                                        : field.name === "userID"
+                                        : field.name === "email"
                                             ? "email"
                                             : field.name === "phoneNumber"
                                                 ? "tel"

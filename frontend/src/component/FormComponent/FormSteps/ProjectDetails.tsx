@@ -47,6 +47,7 @@ const ProjectDetails = (props: PropsType) => {
     const handleSelectWebsiteType = (typeId: string) => {
         setFieldValue('websiteType', typeId);
         setFieldTouched('websiteType', true, false);
+        setFieldTouched('customWebsiteType', false, false);
         if (typeId !== 'custom') {
             setFieldValue('customWebsiteType', '');
         }
@@ -274,12 +275,22 @@ const ProjectDetails = (props: PropsType) => {
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 placeholder="e.g., https://linear.app — Love the clean dark/light contrast, clear hero headline, and structured feature grid."
-                                className="block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border border-[#E2E8F0] transition-colors focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 resize-y"
+                                className={`block w-full pl-10 pr-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] bg-[#FFFFFF] rounded-lg border transition-colors focus:outline-none focus:ring-2 resize-y ${touched.referenceWebsite && errors.referenceWebsite
+                                        ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
+                                        : 'border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-[#4F46E5]/15'
+                                    }`}
                             />
                         </div>
-                        <p className="mt-1.5 text-xs text-[#94A3B8]">
-                            You can paste one or more URLs, describe what you like about them, or both.
-                        </p>
+                        {touched.referenceWebsite && errors.referenceWebsite ? (
+                            <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
+                                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                                <span>{errors.referenceWebsite}</span>
+                            </p>
+                        ) : (
+                            <p className="mt-1.5 text-xs text-[#94A3B8]">
+                                You can paste one or more URLs, describe what you like about them, or both.
+                            </p>
+                        )}
                     </div>
                 </section>
             </div>

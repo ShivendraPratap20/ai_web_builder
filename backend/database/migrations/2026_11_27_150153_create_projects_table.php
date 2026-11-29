@@ -13,6 +13,9 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
 
+            $table->string('userName', 30);
+            $table->string('userEmail', 254);
+
             $table->string('business_name', 100);
             $table->string('owner_name', 100);
             $table->string('target_audience', 100)->nullable();
@@ -52,6 +55,8 @@ return new class extends Migration
                   ->default(ProjectStatus::DRAFTED->value);
             $table->string('status', 20)->default('received');
             $table->timestamps();
+
+            $table->index(['userEmail', 'userName']);
         });
     }
 

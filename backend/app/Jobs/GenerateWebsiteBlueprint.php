@@ -195,19 +195,27 @@ PROMPT;
         $blueprint = $geminiService->decodeJson($result['text']);
 
 
-        DB::table('website_blueprint')->updateOrInsert(
-            [
-                'project_uuid' => $this->projectUuid
-            ],
-            [
-                'blueprint' => json_encode(
-                    $blueprint,
-                    JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES
-                ),
-                'updated_at' => now(),
-                'created_at' => now()
-            ]
-        );
+        DB::transaction(function () use ($blueprint) {
+            DB::table('website_blueprint')->updateOrInsert(
+                [
+                    'project_uuid' => $this->projectUuid
+                ],
+                [
+                    'blueprint' => json_encode(
+                        $blueprint,
+                        JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES
+                    ),
+                    'updated_at' => now(),
+                    'created_at' => now()
+                ]
+            );
+
+            DB::table('project')
+                ->where('uuid', $this->projectUuid)
+                ->update([
+                    'project_status' => 'SUCCESS'
+                ]);
+        });
 
         logger()->info(
             'Website blueprint saved successfully.',
@@ -235,5 +243,11 @@ PROMPT;
                 'project_uuid' => $this->projectUuid
             ]
         );
+    }
+     public function failed(\Throwable $exception): void
+    {
+        DB::table('project')
+            ->where('uuid', $this->projectUuid)
+            ->update(['project_status' => 'FAILED']);
     }
 }

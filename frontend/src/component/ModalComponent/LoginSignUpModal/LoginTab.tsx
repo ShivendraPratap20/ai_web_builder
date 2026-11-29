@@ -25,7 +25,7 @@ const LoginTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
     });
 
     const formik = useFormik({
-        initialValues: { userID: "", password: "" },
+        initialValues: { email: "", password: "" },
         validationSchema: SignInValidation,
         onSubmit: mutate,
     });
@@ -37,17 +37,17 @@ const LoginTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
             {/* Email Field */}
             <div>
                 <label
-                    htmlFor="userID"
+                    htmlFor="email"
                     className="mb-2 block text-sm    text-text_label"
                 >
-                    UserID / Email
+                    Email
                 </label>
 
                 <div
                     className={`flex items-center gap-3 rounded-lg
               border px-3 py-3 transition-all
               focus-within:ring-2 focus-within:ring-purple-500
-              ${touched.userID && errors.userID
+              ${touched.email && errors.email
                             ? "border-red-500"
                             : "border-gray-300"
                         }`}
@@ -58,10 +58,10 @@ const LoginTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
                     />
 
                     <input
-                        id="userID"
-                        name="userID"
+                        id="email"
+                        name="email"
                         type="text"
-                        value={values.userID}
+                        value={values.email}
                         onChange={handleChange}
                         onBlur={handleBlur}
                         placeholder="jonas_kahnwald@gmail.com"
@@ -71,9 +71,9 @@ const LoginTab = ({ onClose }: { onClose: () => void }): React.JSX.Element => {
                     />
                 </div>
 
-                {touched.userID && errors.userID && (
+                {touched.email && errors.email && (
                     <p className="mt-2 text-sm text-red-500">
-                        {errors.userID}
+                        {errors.email}
                     </p>
                 )}
             </div>

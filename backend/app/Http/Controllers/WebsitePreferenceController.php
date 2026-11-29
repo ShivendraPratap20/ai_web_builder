@@ -22,8 +22,13 @@ class WebsitePreferenceController extends Controller
         $uuid = (string) Str::uuid();
         $uploadedToCloud = [];  
 
+        $user = $request->user();
+
         $base = [
             'uuid'                => $uuid,
+
+            'userName'            => $user->userName,
+            'userEmail'           => $user->email,
 
             'business_name'       => data_get($d, 'businessDetails.businessName'),
             'owner_name'          => data_get($d, 'businessDetails.ownerName'),

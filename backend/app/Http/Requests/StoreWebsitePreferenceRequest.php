@@ -53,8 +53,8 @@ class StoreWebsitePreferenceRequest extends FormRequest
             'data' => ['required', 'json'],
 
             'businessDetails'                   => ['required', 'array'],
-            'businessDetails.businessName'      => ['required', 'string', 'min:5', 'max:10'],
-            'businessDetails.ownerName'         => ['required', 'string', 'min:5', 'max:10'],
+            'businessDetails.businessName'      => ['required', 'string', 'min:5', 'max:30'],
+            'businessDetails.ownerName'         => ['required', 'string', 'min:5', 'max:20'],
             'businessDetails.targetAudience'    => ['nullable', 'string', 'min:10', 'max:30'],
             'businessDetails.email'             => ['required', 'email', 'max:254'],
             'businessDetails.contactNumber'     => ['required', $phone],

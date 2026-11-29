@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAppSelector } from '../../../hooks/useRedux';
 import { isImageFile } from '../../../utils';
+import { useNavigate } from 'react-router';
 
 interface PropsType {
   handleNextStep?: () => void;

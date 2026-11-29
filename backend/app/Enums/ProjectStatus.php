@@ -11,4 +11,6 @@ enum ProjectStatus: string
     case WAITING         = 'WAITING';
     case GENERATING      = 'GENERATING';
     case SUCCESS         = 'SUCCESS';
+    case MERGING_INFO    = 'MERGING';
+    case CONFLICTS       = 'CONFLICTS';
 }

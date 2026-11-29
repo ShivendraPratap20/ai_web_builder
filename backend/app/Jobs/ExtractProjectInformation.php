@@ -23,9 +23,6 @@ class ExtractProjectInformation implements ShouldQueue
         public string $projectId
     ) {}
 
-    /**
-     * Public + static so ConsolidateProjectData can reuse the same shape.
-     */
     public static function responseSchema(): array
     {
         $string = ['type' => 'STRING'];
@@ -193,7 +190,6 @@ PROMPT;
             'text' => $this->getExtractionPrompt(),
         ];
 
-        // 1. Upload and attach the brand logo
         $logoURL = $project->brand_logo_url;
         $logoMeta = $project->brand_logo_meta ?? [];
 
@@ -216,7 +212,6 @@ PROMPT;
             ];
         }
 
-        // 2. Upload and attach additional assets
         foreach ($project->assets ?? [] as $asset) {
 
     $fileURL = data_get($asset, 'file.url')
@@ -232,7 +227,6 @@ PROMPT;
     $fileID = data_get($asset, 'id');
     $fileInfo = data_get($asset, 'notes', '');
 
-    // Common text-based file types
     $extension = strtolower(pathinfo(
         parse_url($fileName, PHP_URL_PATH),
         PATHINFO_EXTENSION
@@ -254,7 +248,6 @@ PROMPT;
             'application/javascript'
         ], true);
 
-    // Text files: fetch content and send as a text part
     if ($isTextFile) {
 
         $content = Http::timeout(30)
@@ -278,7 +271,6 @@ PROMPT;
         continue;
     }
 
-    // Other files: use Gemini file upload
     $uploadedFile = $geminiService->uploadFile(
         $fileURL,
         $fileName,
@@ -302,17 +294,14 @@ PROMPT;
     ];
 }
 
-        // 3. Send everything to Gemini
         $result = $geminiService->generateContentFromParts(
             $parts,
             'You are an expert business information extraction system.',
             self::responseSchema()
         );
 
-        // 4. Decode the AI response
         $extractedData = $geminiService->decodeJson($result['text']);
 
-        // 5. Save extracted data + move project to CLARIFYING (atomic)
         DB::transaction(function () use ($project, $extractedData, $result) {
             ProjectExtractedData::updateOrCreate(
                 ['project_uuid' => $project->uuid],
@@ -322,10 +311,9 @@ PROMPT;
                 ]
             );
 
-            $project->update(['project_status' => 'CLARIFYING']);
+            $project->update(['project_status' => 'MERGING']);
         });
 
-        // 6. Chain the consolidation job
         ConsolidateProjectData::dispatch($project->uuid);
     }
 

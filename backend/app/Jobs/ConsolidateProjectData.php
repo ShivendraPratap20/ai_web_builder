@@ -9,6 +9,7 @@ use App\Services\AI\GeminiService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
+use Illuminate\Support\Facades\DB;
 
 class ConsolidateProjectData implements ShouldQueue
 {
@@ -116,14 +117,19 @@ PROMPT;
 
         $final = $geminiService->decodeJson($result['text']);
 
-        ConsolidatedData::updateOrCreate(
-            ['project_uuid' => $project->uuid],
-            [
-                'final_data' => $final['finalData'] ?? [],
-                'conflicts' => $final['conflicts'] ?? [],
-                'token_usage' => $result['usage'] ?? null,
-            ]
-        );
+        DB::transaction(function () use ($project, $final, $result) {
+            ConsolidatedData::updateOrCreate(
+                ['project_uuid' => $project->uuid],
+                [
+                    'final_data' => $final['finalData'] ?? [],
+                    'conflicts' => $final['conflicts'] ?? [],
+                    'token_usage' => $result['usage'] ?? null,
+                ]
+            );
+
+            Project::where('uuid', $project->uuid)
+                ->update(['project_status' => 'CONFLICTS']);
+        });
 
         logger()->info('Project consolidation saved', [
             'project_id' => $project->uuid,
