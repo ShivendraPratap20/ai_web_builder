@@ -17,7 +17,7 @@ An AI-powered platform that automatically creates professional, responsive, and 
 
 ---
 
-## 📑 Table of Contents
+##  Table of Contents
 
 - [Overview](#-overview)
 - [Key Features](#-key-features)
@@ -59,7 +59,7 @@ Users provide business information, requirements, design preferences, and assets
 |   **Auth & Project Management** | Registration, login, and per-user project retrieval. |
 
 
-## 🔄 Application Workflow
+## Application Workflow
 
 ```mermaid
 flowchart TD
@@ -227,7 +227,7 @@ backend/
 
 ---
 
-## 📡 API Reference
+##  API Reference
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -339,7 +339,7 @@ JWT_TTL_MINUTES=JWT_EXPIRATION_TIME
 
 ---
 
-## 📊 Development Status
+##  Development Status
 
 | Feature | Status |
 |---|---|
@@ -379,7 +379,7 @@ Instead of requiring users to understand web development, the platform lets them
 
 ---
 
-## 📄License
+## License
 
 This project is currently developed as an independent software project. Add an appropriate open-source license (e.g. MIT) if you intend to distribute it publicly.
 
