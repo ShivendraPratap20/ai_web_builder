@@ -390,7 +390,7 @@ export default function Dashboard() {
                           Resolve</button>
                       ) :
                         (project.project_status == 'SUCCESS') ? (
-                          <a href={`http://localhost:5173/preview/${project.uuid}`}
+                          <a href={`${window.location.origin}/preview/${project.uuid}` || `http://localhost:5173/preview/${project.uuid}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className='col-span-12 text-sm text-green-800'
