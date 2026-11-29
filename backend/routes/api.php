@@ -9,20 +9,6 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\ProjectController;
 
 
-Route::post('/receive-data', function (Request $request) {
-
-    $data = $request->all();
-
-    Log::info('Received JSON Data:', $data);
-
-    dump($data);
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Data received successfully',
-        'data' => $data
-    ]);
-});
 
 Route::post('/signup', [AuthController::class, 'registerUser']);
 Route::post('/login', [AuthController::class, 'userLogin']);

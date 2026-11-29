@@ -52,6 +52,7 @@ const fetchProjectConflicts = async (
   const data = await api.get<never, ProjectConflictResponseData>(
     `/projectConflict/${projectUuid}`
   );
+  console.log(data)
   return {
     finalData: data?.finalData ?? {},
     conflicts: Array.isArray(data?.conflicts) ? data.conflicts : [],

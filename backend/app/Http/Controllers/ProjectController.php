@@ -64,7 +64,7 @@ class ProjectController extends Controller
                 ], 404);
             }
     
-            if (strtoupper($project->project_status) !== 'CLARIFYING') {
+            if (strtoupper($project->project_status) !== 'CONFLICTS') {
                 return response()->json([
                     'status' => true
                 ], 200);
@@ -141,7 +141,7 @@ class ProjectController extends Controller
                 ], 404);
             }
 
-            if (strtoupper($project->project_status) !== 'CLARIFYING') {
+            if (strtoupper($project->project_status) !== 'CONFLICTS') {
                 return response()->json([
                     'status' => false,
                     'message' => 'Project is not in CLARIFYING status.'

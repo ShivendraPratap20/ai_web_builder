@@ -16,7 +16,7 @@ class ExtractProjectInformation implements ShouldQueue
 {
     use Queueable;
 
-    public $tries = 3;
+    public $tries = 1;
     public $timeout = 300;
 
     public function __construct(

@@ -15,7 +15,7 @@ class ConsolidateProjectData implements ShouldQueue
 {
     use Queueable;
 
-    public $tries = 1;
+    public $tries = 3;
     public $timeout = 300;
 
     public function __construct(

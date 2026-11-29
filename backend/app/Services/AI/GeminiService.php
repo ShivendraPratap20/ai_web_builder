@@ -26,22 +26,42 @@ class GeminiService
      * strict json_decode fail with "Control character error".
      */
     public function decodeJson(string $text): array
-    {
-        try {
-            return json_decode($text, true, 512, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $e) {
-            if ($e->getCode() !== JSON_ERROR_CTRL_CHAR) {
-                throw $e;
-            }
-        }
+{
+    $text = trim($text);
 
-        return json_decode(
-            $this->escapeControlCharsInStrings($text),
-            true,
-            512,
-            JSON_THROW_ON_ERROR
-        );
+    // Strip ```json fences
+    $text = preg_replace('/^```(?:json)?\s*|\s*```$/i', '', $text);
+
+    // Fall back to the outermost {...} if there's surrounding prose
+    if (!str_starts_with($text, '{') && !str_starts_with($text, '[')) {
+        $start = strpos($text, '{');
+        $end = strrpos($text, '}');
+        if ($start !== false && $end !== false && $end > $start) {
+            $text = substr($text, $start, $end - $start + 1);
+        }
     }
+
+    try {
+        return json_decode($text, true, 512, JSON_THROW_ON_ERROR);
+    } catch (\JsonException $e) {
+        if ($e->getCode() !== JSON_ERROR_CTRL_CHAR) {
+            logger()->error('Gemini JSON decode failed', [
+                'error' => $e->getMessage(),
+                'length' => strlen($text),
+                'head' => substr($text, 0, 300),
+                'tail' => substr($text, -300),
+            ]);
+            throw $e;
+        }
+    }
+
+    return json_decode(
+        $this->escapeControlCharsInStrings($text),
+        true,
+        512,
+        JSON_THROW_ON_ERROR
+    );
+}
 
     private function escapeControlCharsInStrings(string $json): string
     {
